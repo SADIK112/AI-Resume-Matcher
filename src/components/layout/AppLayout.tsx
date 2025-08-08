@@ -1,39 +1,13 @@
 'use client';
 
-import { ReactNode, useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { ReactNode } from 'react';
 import Navbar from '../Navbar';
-import { useAuth } from '@/hooks/useAuth';
 
 interface AppLayoutProps {
   children: ReactNode;
-  requireAuth?: boolean;
 }
 
-export default function AppLayout({ children, requireAuth = true }: AppLayoutProps) {
-  const { user, loading, isAuthenticated } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  // // List of public routes that don't require authentication
-  // const publicRoutes = ['/login', '/signup', '/forgot-password', '/auth/confirm'];
-  // const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route));
-
-  // // Redirect to login if not authenticated and route requires auth
-  // useEffect(() => {
-  //   if (!loading && !isAuthenticated && requireAuth && !isPublicRoute) {
-  //     router.push(`/login?redirectTo=${encodeURIComponent(pathname)}`);
-  //   }
-  // }, [loading, isAuthenticated, requireAuth, isPublicRoute, pathname, router]);
-
-  // // Show loading state while checking auth
-  // if (loading || (requireAuth && !isAuthenticated && !isPublicRoute)) {
-  //   return (
-  //     <div className="min-h-screen flex items-center justify-center bg-gray-50">
-  //       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-400"></div>
-  //     </div>
-  //   );
-  // }
+export default function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="min-h-screen flex flex-col">

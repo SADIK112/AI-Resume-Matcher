@@ -2,9 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useResumeAnalysis } from '@/hooks/useResumeAnalysis';
-// import { useAuth } from '@/contexts/AuthContext';
 import { FileText, Upload, X, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
-import { formatBytes, isPdfFile, isDocFile } from '@/lib/file-utils';
+import { formatBytes } from '@/lib/file-utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -23,7 +22,7 @@ interface FileWithPreview {
 }
 
 export default function Home() {
-  // const { isAuthenticated } = useAuth();
+
   const [jobRequirements, setJobRequirements] = useState('');
   const [files, setFiles] = useState<FileWithPreview[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -120,13 +119,7 @@ export default function Home() {
             </p>
           </div>
           
-          {/* {!isAuthenticated && ( */}
-            <div className="mb-8 p-4 bg-teal-50 dark:bg-teal-900/20 rounded-lg text-center">
-              <p className="text-sm text-teal-600 dark:text-teal-400">
-                Sign up or log in to save your results and access additional features.
-              </p>
-            </div>
-          {/* )} */}
+
           
           <form onSubmit={handleSubmit} className="space-y-6">
             <Card>
