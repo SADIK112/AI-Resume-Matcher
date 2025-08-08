@@ -27,7 +27,7 @@ export default function Home() {
   const [files, setFiles] = useState<FileWithPreview[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const { analyzeResumes, isAnalyzing, error, results, topCandidate, reset } = useResumeAnalysis();
+  const { analyzeResumes, isAnalyzing, error, topCandidate, reset } = useResumeAnalysis();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {

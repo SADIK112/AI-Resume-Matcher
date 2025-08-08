@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link';
+
 export default function ErrorPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -9,16 +11,16 @@ export default function ErrorPage() {
             Oops! Something went wrong
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            We're sorry, but we encountered an error. Please try again later.
+            We&apos;re sorry, but we encountered an error. Please try again later.
           </p>
         </div>
         <div className="mt-8">
-          <a
+          <Link
             href="/"
             className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-teal-400 hover:bg-teal-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
           >
             Return to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -53,16 +53,16 @@ export async function analyzeResumeWithAI(resumeText: string, jobRequirements: s
       ],
     });
 
-    let content: any = response.choices[0].message.content;
+    const content = response.choices[0]?.message?.content;
+    if (!content) {
+      throw new Error('No content received from the AI model');
+    }
     
-    // Remove markdown code blocks if present
-    content = content.replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
+    // Remove markdown code blocks if present and parse the cleaned JSON content
+    const cleanedContent = content.replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
+    const result = JSON.parse(cleanedContent) as ResumeAnalysis;
     
-    // Parse the cleaned JSON content
-    const result = JSON.parse(content);
-    
-    // Parse the cleaned JSON content
-    return result as ResumeAnalysis;
+    return result;
   } catch (error) {
     console.error("Error analyzing resume with AI:", error);
     throw new Error('Failed to analyze resume with AI');

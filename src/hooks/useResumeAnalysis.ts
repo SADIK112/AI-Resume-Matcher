@@ -70,9 +70,10 @@ export function useResumeAnalysis(): UseResumeAnalysisReturn {
         // Use setTimeout to ensure the state is updated before scrolling
         setTimeout(() => onComplete(), 0);
       }
-    } catch (err: any) {
-      console.error('Error analyzing resumes:', err);
-      setError(err.message || 'An error occurred while analyzing resumes');
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'An error occurred while analyzing resumes';
+      console.error('Error analyzing resumes:', errorMessage);
+      setError(errorMessage);
       setResults([]);
       setTopCandidate(null);
     } finally {

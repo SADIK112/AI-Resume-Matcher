@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import Image from 'next/image';
 import { useState } from 'react';
 
 export default function Navbar() {
@@ -20,11 +21,16 @@ export default function Navbar() {
         <div className="flex justify-between h-16">
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <img 
-                src="/resume-matcher-logo.png" 
-                alt="Resume Matcher Logo" 
-                className="h-8 w-auto" 
-              />
+              <div className="relative h-8 w-32">
+                <Image 
+                  src="/resume-matcher-logo.png" 
+                  alt="Resume Matcher Logo" 
+                  fill
+                  sizes="8rem"
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </Link>
           </div>
           
