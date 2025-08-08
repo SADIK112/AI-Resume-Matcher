@@ -1,6 +1,27 @@
 import { NextResponse } from 'next/server';
 import { extractTextFromFile } from '@/lib/resumeParser';
-import { analyzeResumeWithAI } from '@/lib/resumeAnalysis';
+import { analyzeResumeWithAI, type ResumeAnalysis } from '@/lib/resumeAnalysis';
+
+interface AnalysisResult {
+  fileName: string;
+  analysis: ResumeAnalysis;
+  resumeText: string;
+  rank?: number;
+}
+
+interface ErrorResult {
+  fileName: string;
+  error: string;
+}
+
+interface AnalysisResponse {
+  success: boolean;
+  totalResumes: number;
+  processedSuccessfully: number;
+  errors: number;
+  results: (AnalysisResult | ErrorResult)[];
+  topCandidate: AnalysisResult | null;
+}
 
 export async function POST(request: Request) {
   try {
@@ -24,8 +45,8 @@ export async function POST(request: Request) {
     }
   
     console.log(`Processing ${files.length} resume(s) with universal extractor...`);
-    const results: any[] = [];
-    const errors: any[] = [];
+    const results: AnalysisResult[] = [];
+    const errors: ErrorResult[] = [];
   
     for (const file of files) {
       try {
@@ -53,13 +74,15 @@ export async function POST(request: Request) {
           analysis,
           resumeText: resumeText.substring(0, 1000) + (resumeText.length > 1000 ? '...' : ''),
         });
-      } catch (error: any) {
-        const errorMessage = error.message || 'Failed to process file';
-        console.error(`Error processing file ${file.name}:`, errorMessage, error.stack || '');
-        return NextResponse.json(
-          { error: errorMessage },
-          { status: 500 }
-        );
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Failed to process file';
+        console.error(`Error processing file ${file.name}:`, errorMessage, error instanceof Error ? error.stack : '');
+        
+        // Add to errors array instead of returning immediately
+        errors.push({
+          fileName: file.name,
+          error: errorMessage
+        });
       }
     }
 
@@ -74,10 +97,11 @@ export async function POST(request: Request) {
       results: [...sortedResults, ...errors],
       topCandidate: sortedResults.length > 0 ? sortedResults[0] : null
     });
-  } catch (error: any) {
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred';
     console.error('Error in resume analysis:', error);
     return NextResponse.json(
-      { error: 'Internal server error', details: error.message },
+      { error: 'Internal server error', details: errorMessage },
       { status: 500 }
     );
   }
